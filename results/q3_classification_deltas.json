@@ -1,0 +1,202 @@
+{
+  "abs_dt50_gt05": {
+    "L0_Prior->L1_Basic": {
+      "delta_auroc_point": 0.1506626290254307,
+      "delta_auroc_ci": [
+        0.11733400857917031,
+        0.1818132949084785
+      ],
+      "brier_improvement_point": 0.007926296428777874,
+      "brier_improvement_ci": [
+        0.0037166962325290544,
+        0.012328877374910336
+      ]
+    },
+    "L1_Basic->L2_PopStruct": {
+      "delta_auroc_point": 0.07540559571489025,
+      "delta_auroc_ci": [
+        0.05143444336639229,
+        0.10048892301694123
+      ],
+      "brier_improvement_point": 0.007961698597347355,
+      "brier_improvement_ci": [
+        0.004245820677723085,
+        0.011627039457239693
+      ]
+    },
+    "L2_PopStruct->L3_Env": {
+      "delta_auroc_point": 0.004740768779916249,
+      "delta_auroc_ci": [
+        -0.0036509970349592885,
+        0.012777249175726634
+      ],
+      "brier_improvement_point": -0.0006396572926957445,
+      "brier_improvement_ci": [
+        -0.0021613385195995982,
+        0.0009217087123863698
+      ]
+    },
+    "L3_Env->L4_Kin": {
+      "delta_auroc_point": 0.05535882908404133,
+      "delta_auroc_ci": [
+        0.036335427656003755,
+        0.07312798098005831
+      ],
+      "brier_improvement_point": 0.010550996503610133,
+      "brier_improvement_ci": [
+        0.0066755760667569445,
+        0.014307534513555114
+      ]
+    }
+  },
+  "abs_dt50_gt10": {
+    "L0_Prior->L1_Basic": {
+      "delta_auroc_point": 0.18969622475856007,
+      "delta_auroc_ci": [
+        0.13098050326274852,
+        0.24487079414199336
+      ],
+      "brier_improvement_point": 0.0011169066225040422,
+      "brier_improvement_ci": [
+        -0.0008706262982726004,
+        0.003326729185872977
+      ]
+    },
+    "L1_Basic->L2_PopStruct": {
+      "delta_auroc_point": 0.10807726075504831,
+      "delta_auroc_ci": [
+        0.06317003035198353,
+        0.15812878621116158
+      ],
+      "brier_improvement_point": 0.0013542810313976056,
+      "brier_improvement_ci": [
+        0.00011572986722166116,
+        0.002658888669395743
+      ]
+    },
+    "L2_PopStruct->L3_Env": {
+      "delta_auroc_point": -0.003824407374890204,
+      "delta_auroc_ci": [
+        -0.014410531024087514,
+        0.007390256755662886
+      ],
+      "brier_improvement_point": -0.00012417589433656034,
+      "brier_improvement_ci": [
+        -0.000629127774017381,
+        0.0004341005603739025
+      ]
+    },
+    "L3_Env->L4_Kin": {
+      "delta_auroc_point": 0.035536435469710304,
+      "delta_auroc_ci": [
+        0.008079051011769658,
+        0.06338784623381248
+      ],
+      "brier_improvement_point": 0.0011991461962189975,
+      "brier_improvement_ci": [
+        -6.281961876832172e-05,
+        0.002424549179008034
+      ]
+    }
+  },
+  "w1_gt05": {
+    "L0_Prior->L1_Basic": {
+      "delta_auroc_point": 0.19322698863085508,
+      "delta_auroc_ci": [
+        0.1587355614851431,
+        0.22399338499463353
+      ],
+      "brier_improvement_point": 0.015459900690143247,
+      "brier_improvement_ci": [
+        0.010373869086336931,
+        0.02040766720506796
+      ]
+    },
+    "L1_Basic->L2_PopStruct": {
+      "delta_auroc_point": 0.0698716581457326,
+      "delta_auroc_ci": [
+        0.04246907307811996,
+        0.0973782175609088
+      ],
+      "brier_improvement_point": 0.006996810341466764,
+      "brier_improvement_ci": [
+        0.002721331562339887,
+        0.01119455732994073
+      ]
+    },
+    "L2_PopStruct->L3_Env": {
+      "delta_auroc_point": -0.002527194813756628,
+      "delta_auroc_ci": [
+        -0.011699340392111832,
+        0.008196905690679096
+      ],
+      "brier_improvement_point": -0.00010813935354170301,
+      "brier_improvement_ci": [
+        -0.0018608824626231597,
+        0.0016955362455068157
+      ]
+    },
+    "L3_Env->L4_Kin": {
+      "delta_auroc_point": 0.06777320311708912,
+      "delta_auroc_ci": [
+        0.04963140333507358,
+        0.08563171861189976
+      ],
+      "brier_improvement_point": 0.012511527954254295,
+      "brier_improvement_ci": [
+        0.00851235178302316,
+        0.016519033172461926
+      ]
+    }
+  },
+  "abs_dtq_gt05": {
+    "L0_Prior->L1_Basic": {
+      "delta_auroc_point": 0.2956118300592744,
+      "delta_auroc_ci": [
+        0.24055821543937922,
+        0.34296086995774344
+      ],
+      "brier_improvement_point": 0.015128782759655374,
+      "brier_improvement_ci": [
+        0.005830707014926507,
+        0.024950653991247074
+      ]
+    },
+    "L1_Basic->L2_PopStruct": {
+      "delta_auroc_point": 0.01637029451013261,
+      "delta_auroc_ci": [
+        -0.019469602146672906,
+        0.05265122581685458
+      ],
+      "brier_improvement_point": 0.003339932147226929,
+      "brier_improvement_ci": [
+        -0.0016689203847896072,
+        0.009000203044844517
+      ]
+    },
+    "L2_PopStruct->L3_Env": {
+      "delta_auroc_point": -0.0012258324799057085,
+      "delta_auroc_ci": [
+        -0.016842278284390604,
+        0.015644223947247522
+      ],
+      "brier_improvement_point": 0.0009129217396558198,
+      "brier_improvement_ci": [
+        -0.0013083759956779213,
+        0.0033590418339458656
+      ]
+    },
+    "L3_Env->L4_Kin": {
+      "delta_auroc_point": 0.01705303665083946,
+      "delta_auroc_ci": [
+        -0.007090754195945953,
+        0.04110387822035328
+      ],
+      "brier_improvement_point": -7.953537372723529e-05,
+      "brier_improvement_ci": [
+        -0.00479290543693894,
+        0.004573853140449535
+      ]
+    }
+  }
+}

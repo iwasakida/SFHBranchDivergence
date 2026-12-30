@@ -1,0 +1,17 @@
+# Large binary/derived data and caches (reproducible from TNG API & scripts)
+data/
+results/*.joblib
+results/*.npz
+*.sqlite
+*.h5
+*.hdf5
+*.parquet
+__pycache__/
+*.pyc
+.DS_Store
+.ruff_cache/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

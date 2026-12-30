@@ -1,0 +1,255 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=20mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,microtype,graphicx,booktabs,amsmath}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{placeins}
+\hypersetup{
+  pdftitle={How Much Does the Archaeological Star Formation History Diverge from a Galaxy's Main Progenitor Branch?},
+  pdfauthor={Daiki Iwasaki}
+}
+\setlength{\parskip}{.3em}
+\setlength{\parindent}{1em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\textfraction}{.06}
+
+\title{\bfseries How Much Does the Archaeological Star Formation History Diverge\\[-.08em]
+from a Galaxy's Main Progenitor Branch?\\[.25em]
+\large Quantifying Ex-Situ Contamination and Observable Warning Limits Across Cosmological Simulations}
+\author{Daiki Iwasaki}
+\date{Research draft (December 2026)}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+Observational spectral energy distribution (SED) fitting infers a galaxy's \emph{archaeological} star formation history (SFH)---the age distribution of all stars residing in the galaxy today, combining in-situ stars with ex-situ stars accreted via hierarchical mergers. In contrast, theoretical models of galaxy quenching, mass assembly, and rejuvenation typically track the evolutionary history of the \emph{main progenitor branch} (MPB). Here we systematically quantify the divergence between archaeological (all-branch) SFHs and MPB SFHs across cosmological hydrodynamic simulations and construct a calibrated warning framework to predict SFH contamination directly from present-day observables. First, using 422 TNG100-1 galaxies with complete 3D stellar particle cutouts and full \textsc{SubLink} merger trees, we validate that summing star formation rates across all merging tree branches reproduces the true stellar-particle age distribution with a half-mass formation time ($t_{50}$) mean absolute error (MAE) of $0.085$\,Gyr, a median 1-Wasserstein distance $W_1 = 0.070$\,Gyr (vs.\ $0.418$\,Gyr for MPB), and a Pearson correlation $r = 0.989$ for the branch shift $\Delta t_{50}$. Second, analyzing virtually the complete $z=0$ TNG100-1 population with $\log_{10}(M_\star/M_\odot) \ge 9.5$ ($N = 12{,}188/12{,}200$ galaxies; $7{,}244$ FoF groups), we find that $19.5\%$ (95\% FoF-block CI $[18.7\%, 20.3\%]$) exhibit $|\Delta t_{50}| > 0.5$\,Gyr and $5.2\%$ exceed $1.0$\,Gyr. Contamination rises steeply with stellar mass: at $\log_{10}(M_\star/M_\odot) \ge 11.0$ ($N=694$), $40.6\%$ have $|\Delta t_{50}| > 0.5$\,Gyr, escalating to $65.9\%$ (and $37.7\%$ above $1.0$\,Gyr; median $W_1 = 0.919$\,Gyr) at $\log_{10}(M_\star/M_\odot) \ge 11.5$ ($N=138$), where $59.7\%$ of quiescent galaxies show quenching-time shifts $|\Delta t_q| > 0.5$\,Gyr (median $\Delta t_q = +0.680$\,Gyr). Crucially, $34.9\%$ ($[24.4\%, 44.6\%]$; $46.9\%$ at $\log M_\star \ge 11.0$) of galaxies classified as rejuvenating from their archaeological SFH are \emph{spurious merger-induced false positives} whose MPB never rejuvenated, while $69.6\%$ ($84.3\%$ at $\log M_\star \ge 11.0$) of true MPB rejuvenation events are diluted below detection. Third, using a triple-leak-free spatial-block and FoF-disjoint split (frozen test $N = 1{,}760$) across five nested observable tiers (L0--L4), we show that present-day observables accurately flag contaminated SFHs: L4 (+kinematics/3D shape) reaches AUROC $= 0.828$ ($[0.804, 0.850]$, ECE $= 0.018$) for $W_1 > 0.5$\,Gyr, $0.829$ for $|\Delta t_{50}| > 1.0$\,Gyr, $0.828$ for $|\Delta t_q| > 0.5$\,Gyr, and $0.786$ for $|\Delta t_{50}| > 0.5$\,Gyr, while conformalized quantile regression maintains 80.5--82.2\% coverage for 80\% intervals. Paired FoF-bootstrap tests isolate two dominant physical information gains---size/color structure (L1$\to$L2: $\Delta\mathrm{AUROC} = +0.070$ to $+0.108$) and stellar kinematics/3D shape (L3$\to$L4: $+0.036$ to $+0.068$)---whereas environmental proxies (L2$\to$L3) add negligible independent information. Finally, four stress tests establish real-world applicability: (i) forward-injected DESI/SDSS/MaNGA observational noise and 2D inclination projection retain $W_1$ L4 AUROC $= 0.794$ (ECE $= 0.021$) upon noise-aware retraining; (ii) 2D projected circular apertures on the 422 particle galaxies reveal that central $0.5\,R_e$ fibers \emph{worsen} divergence relative to MPB ($W_1 = 0.571$ vs.\ $0.418$\,Gyr full-galaxy) because inside-out radial age gradients ($+0.176$\,Gyr older core) outweigh outer ex-situ removal, with $2.0\,R_e$ IFU apertures forming a sweet spot; (iii) cross-simulation tests across TNG300-1 ($N=996$), CAMELS-SIMBA ($N=1{,}550$), and CAMELS-Astrid ($N=303$) confirm universal mass-driven SFH divergence and strong zero-shot transfer to TNG300-1 ($W_1$ AUROC $= 0.893$, Spearman $\rho = 0.765$), while exposing feedback-driven zero-point shifts in L2 scaling relations across distinct hydrodynamic codes; and (iv) TNG100-1 samples at $z = 0.5$ and $z = 1.0$ ($N=400$ each) demonstrate that while absolute $W_1$ grows with cosmic time, the relative divergence $W_1 / t_{\mathrm{age}}(z)$ remains nearly scale-invariant ($1.4$--$3.6\%$) across $0 \le z \le 1$.
+\end{abstract}
+\noindent\textbf{Key words:} galaxies: evolution --- galaxies: star formation --- galaxies: interactions --- galaxies: stellar content --- methods: statistical --- methods: data analysis
+
+\section{Introduction}
+\label{sec:intro}
+
+Reconstructing galaxy star formation histories (SFHs) from integrated spectra and broadband photometry is a cornerstone of modern extragalactic astrophysics. Advances in Bayesian non-parametric SED modeling---such as \textsc{Prospector} \citep{Leja2019Prospector} and \textsc{PROVABGS} \citep{Hahn2023PROVABGS}---now produce posterior SFH distributions for hundreds of thousands of galaxies in surveys like SDSS, MaNGA, DESI, and JWST, enabling empirical measurements of half-mass formation times ($t_{50}$), quenching epochs ($t_q$; \citealp{Tacchella2022}), and post-quenching rejuvenation rates \citep{Chauke2019Rejuv}.
+
+Yet a subtle conceptual mismatch separates what observational SED fitting measures from what theoretical galaxy-evolution models track. An integrated spectrum captures the light and mass of \emph{all} stars currently bound to the galaxy at $z_{\mathrm{obs}}$, regardless of whether those stars formed in situ within the galaxy's main progenitor or formed ex situ in external galaxies that subsequently merged into it. Observational SED fitting therefore recovers an \emph{archaeological} (or all-branch) SFH. Conversely, cosmological theory, semi-analytic models, and simulation studies of quenching physics and SFH diversity \citep{Iyer2020SFH} typically analyze the evolutionary trajectory of the \emph{main progenitor branch} (MPB)---the single most massive progenitor traced backward in time.
+
+In hierarchical $\Lambda$CDM structure formation, massive galaxies ($\log_{10}(M_\star/M_\odot) \gtrsim 11$) assemble a substantial fraction of their present-day stellar mass ex situ via major and minor mergers \citep{RodriguezGomez2016,Pillepich2018TNG}. When accreted satellites have older or younger stellar populations than the host MPB, superimposing their star formation histories onto the host distorts the apparent archaeological SFH: it can bias $t_{50}$ older or younger, shift the inferred quenching epoch $t_q$, create \emph{spurious} rejuvenation episodes when a gas-rich satellite's late star formation is added to a quenched host, or wash out true MPB rejuvenation events beneath an old ex-situ envelope.
+
+While previous studies have characterized ex-situ stellar mass fractions \citep{RodriguezGomez2016} and inferred scalar merger summaries from observables \citep{Eisert2023ERGOML}, two fundamental questions remain unresolved:
+\begin{enumerate}
+  \item \emph{How large and systematic is the divergence between archaeological (all-branch) SFHs and MPB SFHs} across an unbiased, volume-complete galaxy population in terms of $t_{50}$, $t_q$, rejuvenation false-discovery/miss rates, and full-curve distance?
+  \item \emph{Can present-day galaxy observables warn observers when a galaxy's archaeological SFH is severely contaminated}, and how robust is such a warning to observational measurement errors, 2D inclination projection, spectroscopic fiber apertures, hydrodynamic feedback models, and cosmic epoch?
+\end{enumerate}
+
+In this paper, we address both questions systematically using virtually the entire $z=0$ IllustrisTNG TNG100-1 population ($N = 12{,}188$ galaxies), direct 3D stellar particle validation ($N = 422$), and cross-simulation/multi-redshift extensions spanning TNG300-1 ($N = 996$), CAMELS-SIMBA ($N = 1{,}550$), CAMELS-Astrid ($N = 303$), and TNG100-1 at $z = 0.5$ and $z = 1.0$ ($N = 800$).
+
+\section{Data and Methodology}
+\label{sec:data}
+
+\subsection{Simulation Samples and Leak-Free Splits}
+
+\paragraph{TNG100-1 full $z=0$ population.}
+From the IllustrisTNG TNG100-1 public data release \citep{Nelson2019TNG} at snapshot 99 ($z=0$, Planck 2015 cosmology: $\Omega_m = 0.3089$, $\Omega_\Lambda = 0.6911$, $h = 0.6774$, box size $75\,h^{-1}\,\mathrm{cMpc}$), we select all cosmological subhalos (\texttt{SubhaloFlag} $= 1$) with $\log_{10}(M_\star/M_\odot) \ge 9.5$ ($N = 12{,}200$ galaxies across $7{,}244$ FoF groups). Using the TNG API with field-filtered full \textsc{SubLink} merger trees, we successfully retrieve complete trees for $12{,}188/12{,}200$ galaxies ($99.90\%$; 12 API failures). Ten extreme stripped satellites with zero integrated progenitor SFR are excluded from predictive modeling, leaving $N = 12{,}178$ galaxies. Every galaxy is matched $100\%$ to the \texttt{stellar\_circs.hdf5} kinematic and 3D shape catalog. To prevent spatial, environmental, and lineage leakage, we inherit the 27-block 3D spatial partitioning from our companion merger-tree study, assigning all members of each FoF group to a single split: \texttt{train} ($N = 8{,}087$), \texttt{val} ($N = 2{,}331$), and frozen \texttt{test} ($N = 1{,}760$), with strictly zero FoF overlap across splits.
+
+\paragraph{Stellar-particle validation sample ($N=422$).}
+To validate our tree-based archaeological SFH against true stellar particle ages and to quantify spectroscopic aperture effects, we use 422 TNG100-1 ($z=0$) galaxies with both full \textsc{SubLink} trees and complete \texttt{PartType4} stellar particle cutouts (\texttt{Coordinates}, \texttt{Masses}, \texttt{GFM\_StellarFormationTime}). Because this sample originates from massive central merger-unmixing studies ($\log M_\star \in [10.1, 11.5]$ with elevated ex-situ fractions), we restrict its use strictly to particle-vs.-tree validation (Section~\ref{sec:q1}) and aperture analysis (Section~\ref{sec:aperture}), never to unbiased population statistics.
+
+\paragraph{Cross-simulation and multi-redshift samples.}
+To test resolution, subgrid-physics, and redshift robustness, we construct four independent datasets:
+(i) \textbf{TNG300-1} ($z=0$, $8\times$ coarser mass resolution): a 5-mass-bin stratified sample ($200$ galaxies per bin across $[9.5, 10.0, 10.5, 11.0, 11.5, 12.6]$) yielding $N = 996$ valid galaxies ($293$ FoF groups; $400$ galaxies at $\log M_\star \ge 11.0$);
+(ii) \textbf{CAMELS-SIMBA} ($N = 1{,}550$, Gizmo MFM with jet AGN feedback) and \textbf{CAMELS-Astrid} ($N = 303$, MP-Gadget SPH) at $z=0$ from four cosmic-variance boxes (\texttt{CV\_0}--\texttt{CV\_3}; \citealp{VillaescusaNavarro2021CAMELS}); and
+(iii) \textbf{TNG100-1 at $z = 0.5$ and $z = 1.0$} (snapshots 67 and 50): stratified samples of $N = 400$ galaxies each ($100$ per mass bin across $[9.5, 10.0, 10.5, 11.0, 12.6]$).
+
+\subsection{Definitions of MPB, All-Branch, and Particle SFHs}
+
+All TNG SFHs are evaluated on the exact 100-snapshot cosmic time grid $t_s \in [0.179, 13.803]$\,Gyr ($s = 0, \dots, 99$), partitioned into contiguous bins $[b_s, b_{s+1})$ using midpoints between adjacent snapshots ($\sum_s \Delta t_s = t_{99} = 13.803$\,Gyr).
+
+\begin{enumerate}
+  \item \textbf{Main Progenitor Branch SFH ($\mathrm{SFR}_{\mathrm{MPB}}$)}: Walking \texttt{FirstProgenitorID} from the $z=0$ root (index 0) defines the main-branch node set $\mathcal{M}$; we record $\mathrm{SFR}_{\mathrm{MPB}}(s) = \mathrm{SubhaloSFR}(v)$ for $v \in \mathcal{M}$ at snapshot $s$.
+  \item \textbf{All-Branch Archaeological SFH ($\mathrm{SFR}_{\mathrm{All}}$)}: Starting from the root, we perform a breadth-first traversal over \texttt{First\-ProgenitorID} and \texttt{Next\-ProgenitorID} to extract the exact set $\mathcal{T}$ of all progenitors merging into the $z=0$ galaxy, excluding any unrelated subtrees. We sum $\mathrm{SFR}_{\mathrm{All}}(s) = \sum_{v \in \mathcal{T},\,\mathrm{snap}(v)=s} \mathrm{SubhaloSFR}(v)$ and define the ex-situ formed mass fraction $f_{\mathrm{ex,SFR}} = 1 - \int \mathrm{SFR}_{\mathrm{MPB}}\,dt / \int \mathrm{SFR}_{\mathrm{All}}\,dt$.
+  \item \textbf{Stellar Particle Archaeological SFH ($\mathrm{SFR}_{\mathrm{Part}}$)}: For the 422 cutouts, we exclude wind particles (\texttt{GFM\_StellarFormationTime} $\le 0$), convert formation scale factors $a_{\mathrm{form}}$ to cosmic ages $t_{\mathrm{form}}$, histogram current stellar masses into $[b_s, b_{s+1})$, and divide by $\Delta t_s$.
+\end{enumerate}
+
+\subsection{Divergence Metrics}
+
+From the normalized cumulative formed mass $C(t) = \int_0^t \mathrm{SFR}(t')\,dt' / \int_0^{t_{\mathrm{obs}}} \mathrm{SFR}(t')\,dt'$, we define:
+\begin{itemize}
+  \item \textbf{Formation-time shift}: $\Delta t_{50} = t_{50}^{\mathrm{All}} - t_{50}^{\mathrm{MPB}}$ (Gyr), where $t_{50}$ is the lookback time at which $C(t) = 0.50$. Positive $\Delta t_{50}$ means the archaeological SFH appears \emph{older} than the MPB.
+  \item \textbf{1-Wasserstein distance ($W_1$)}: $W_1(\mathrm{All}, \mathrm{MPB}) = \int_0^{t_{\mathrm{obs}}} |C_{\mathrm{All}}(t) - C_{\mathrm{MPB}}(t)|\,dt$ (Gyr), an unsigned, model-independent measure of full-curve temporal displacement.
+  \item \textbf{Quenching-time shift ($\Delta t_q$)}: Defining cumulative specific star formation rate $\mathrm{sSFR}(s) = \mathrm{SFR}(s) / M_{\mathrm{cum}}(s)$, for galaxies quiescent at $z=0$ ($\log_{10}\mathrm{sSFR} < -11.0$ in both SFHs), $t_q$ is the lookback time when $\log_{10}\mathrm{sSFR}$ last crossed below $-11.0$, giving $\Delta t_q = t_q^{\mathrm{All}} - t_q^{\mathrm{MPB}}$. We verify threshold sensitivity at $-10.5$ and $-11.5$.
+  \item \textbf{Rejuvenation confusion}: After reaching $10\%$ of final formed mass, a galaxy is flagged as rejuvenating if $\log_{10}\mathrm{sSFR} < -11.0$ persists for $\ge 0.5$\,Gyr and subsequently rises to $\ge -10.5$ for $\ge 0.3$\,Gyr (also tested at $-10.5/-10.0$ and $-11.5/-11.0$). Comparing All-Branch against MPB yields the \emph{spurious rejuvenation false discovery rate} $\mathrm{FDR} = \mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$ and \emph{true rejuvenation miss rate} $\mathrm{FNR} = \mathrm{FN}/(\mathrm{TP}+\mathrm{FN})$.
+\end{itemize}
+
+\subsection{Observable Hierarchy and Predictive Models}
+
+Following the five-tier ladder of \textsc{MergerTreeInfoLimit}, we train predictors on nested $z=0$ observables:
+\textbf{L0} (constant prior);
+\textbf{L1} ($\log M_\star, \log\mathrm{sSFR}$);
+\textbf{L2} (L1 $+ \log Z_\star, \log R_e, u-b, g-r, r-i, i-z, f_{\mathrm{gas}}$);
+\textbf{L3} (L2 $+$ central/satellite flag, $\log M_{200c}, R/R_{200c}, \log\rho_5$); and
+\textbf{L4} (L3 $+$ circularity fractions $\epsilon > 0.7$, $2\times(\epsilon < 0)$, $\epsilon > 0.7$ minus $\epsilon < -0.7$, specific angular momentum $\log j_\star$, and 3D flattening $c/a$).
+For binary contamination alerts ($|\Delta t_{50}| > 0.5$, $> 1.0$, $W_1 > 0.5$, $|\Delta t_q| > 0.5$\,Gyr), we train \texttt{HistGradientBoostingClassifier} with hyperparameters chosen strictly on \texttt{val} Brier score (plus a standardized logistic regression baseline). For continuous conditional quantiles ($q \in \{0.10, 0.50, 0.90\}$ of $|\Delta t_{50}|$ and $W_1$), we apply Conformalized Quantile Regression (CQR; \citealp{Romano2019CQR}) calibrated on \texttt{val} to guarantee finite-sample 80\% interval coverage. All test metrics and pairwise tier differences are evaluated once on the frozen \texttt{test} split ($N = 1{,}760$) with $2{,}000$ FoF-group block bootstrap resamples for 95\% confidence intervals.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Validation Against True Stellar Particle Ages ($N=422$)}
+\label{sec:q1}
+
+Figure~\ref{fig:fig1}(a)--(b) validates the tree-summed All-Branch SFH against the true stellar-particle age distribution across the 422 cutout galaxies. All-Branch SFH reproduces the particle-based $t_{50}$ with median offset $+0.045$\,Gyr (IQR $[+0.005, +0.106]$\,Gyr) and $\mathrm{MAE} = 0.085$\,Gyr, and yields a median 1-Wasserstein distance $W_1(\mathrm{All}, \mathrm{Part}) = 0.070$\,Gyr (IQR $[0.038, 0.112]$\,Gyr). By contrast, MPB SFH deviates from the true particle age distribution by $6\times$ larger margins ($t_{50}$ $\mathrm{MAE} = 0.520$\,Gyr; median $W_1 = 0.418$\,Gyr). Most critically, the tree-inferred branch shift $\Delta t_{50}(\mathrm{All} - \mathrm{MPB})$ correlates with the true particle shift $\Delta t_{50}(\mathrm{Part} - \mathrm{MPB})$ at Pearson $r = 0.989$ (Spearman $\rho = 0.985$), while $W_1(\mathrm{All}, \mathrm{MPB})$ correlates with $W_1(\mathrm{Part}, \mathrm{MPB})$ at $\rho = 0.961$. All-Branch SFH is closer to the true particle SFH than MPB in $96.7\%$ of galaxies by $W_1$ ($90.8\%$ by $|\Delta t_{50}|$). The small $+0.045$\,Gyr positive offset is physically expected: current particle masses include stellar mass-loss recycling (which preferentially reduces the mass weight of older stars), whereas tree SFR integration weights by initial formed mass. Figure~\ref{fig:fig1}(c)--(d) illustrates two massive TNG100-1 galaxies where ex-situ branches shift $t_{50}$ by $+1.67$\,Gyr (older apparent SFH) and $-1.20$\,Gyr (younger apparent SFH), respectively.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_particle_validation_and_examples.pdf}
+  \caption{Validation of tree-summed All-Branch SFH against true 3D stellar-particle age distributions ($N = 422$ TNG100-1 galaxies) and representative examples. \textbf{(a)} Tree shift $\Delta t_{50}(\mathrm{All}-\mathrm{MPB})$ vs.\ particle shift $\Delta t_{50}(\mathrm{Part}-\mathrm{MPB})$ colored by $f_{\mathrm{ex,SFR}}$ ($r = 0.989$, $\mathrm{MAE} = 0.085$\,Gyr). \textbf{(b)} 1-Wasserstein distance $W_1$ to the particle SFH for All-Branch (median $0.070$\,Gyr) vs.\ MPB (median $0.418$\,Gyr). \textbf{(c, d)} Two massive TNG100-1 galaxies showing large positive ($\Delta t_{50} = +1.67$\,Gyr) and negative ($\Delta t_{50} = -1.20$\,Gyr) shifts between All-Branch (solid blue) and MPB (dashed red) SFHs.}
+  \label{fig:fig1}
+\end{figure}
+
+\subsection{Systematic Divergence Across the Full TNG100-1 Population ($N=12{,}188$)}
+\label{sec:q2}
+
+Table~\ref{tab:mass} and Figure~\ref{fig:fig2} quantify SFH branch divergence across virtually the complete $z=0$ TNG100-1 volume ($N = 12{,}188$, $7{,}244$ FoF groups). Across all galaxies with $\log_{10}(M_\star/M_\odot) \ge 9.5$, the archaeological SFH is systematically biased slightly older than the MPB (median $\Delta t_{50} = +0.165$\,Gyr), with $19.5\%$ (95\% CI $[18.7\%, 20.3\%]$) exceeding $|\Delta t_{50}| > 0.5$\,Gyr and $5.2\%$ ($[4.9\%, 5.6\%]$) exceeding $1.0$\,Gyr.
+
+\begin{table}[t]
+  \centering
+  \caption{Systematic divergence between All-Branch (archaeological) and MPB SFHs across the full $z=0$ TNG100-1 population ($N = 12{,}188$, $7{,}244$ FoF groups). Quenching-time statistics ($\Delta t_q$) are computed on galaxies quiescent in both SFHs ($\log_{10}\mathrm{sSFR} < -11.0$).}
+  \label{tab:mass}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    $\log_{10}(M_\star/M_\odot)$ & $N_{\mathrm{gal}}$ & $f_{\mathrm{ex,SFR}}$ & $\Delta t_{50}$ & $|\Delta t_{50}|$ & $|\Delta t_{50}|$ & $|\Delta t_{50}|$ & $W_1$ & $\Delta t_q$ & $|\Delta t_q|$ \\
+    bin & & med. & med. [Gyr] & med. [Gyr] & $>0.5$\,Gyr & $>1.0$\,Gyr & med. [Gyr] & med. [Gyr] & $>0.5$\,Gyr \\
+    \midrule
+    \textbf{All (9.5--12.6)} & \textbf{12,188} & 0.070 & $+0.165$ & 0.186 & \textbf{19.5\%} & \textbf{5.2\%} & \textbf{0.217} & $+0.010$ & \textbf{11.7\%} \\
+    9.5--10.0  & 5,711 & 0.047 & $+0.158$ & 0.160 & 16.1\% & 3.6\% & 0.188 & $+0.008$ & 1.8\% \\
+    10.0--10.5 & 3,612 & 0.060 & $+0.179$ & 0.183 & 18.7\% & 5.3\% & 0.201 & $+0.006$ & 3.1\% \\
+    10.5--11.0 & 2,171 & 0.172 & $+0.170$ & 0.233 & 22.9\% & 5.5\% & 0.256 & $+0.012$ & 17.2\% \\
+    11.0--11.5 & 556   & 0.527 & $+0.044$ & 0.334 & \textbf{34.4\%} & \textbf{12.2\%} & \textbf{0.427} & $+0.099$ & \textbf{34.0\%} \\
+    \textbf{11.5+} & \textbf{138} & \textbf{0.698} & \textbf{+0.403} & \textbf{0.716} & \textbf{65.9\%} & \textbf{37.7\%} & \textbf{0.919} & \textbf{+0.680} & \textbf{59.7\%} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Divergence escalates sharply above the ex-situ transition mass $\log_{10}(M_\star/M_\odot) \approx 10.8$. At $\log M_\star \in [11.0, 11.5)$ ($N=556$), median $f_{\mathrm{ex,SFR}}$ jumps to $0.527$, with $34.4\%$ exceeding $|\Delta t_{50}| > 0.5$\,Gyr and $34.0\%$ of quiescent galaxies showing $|\Delta t_q| > 0.5$\,Gyr. At $\log M_\star \ge 11.5$ ($N=138$, $100\%$ of the TNG100-1 volume), median $f_{\mathrm{ex,SFR}} = 0.698$, $65.9\%$ exceed $|\Delta t_{50}| > 0.5$\,Gyr, $37.7\%$ exceed $1.0$\,Gyr, median $W_1$ reaches $0.919$\,Gyr, and $59.7\%$ of quiescent galaxies exhibit $|\Delta t_q| > 0.5$\,Gyr (median $\Delta t_q = +0.680$\,Gyr, making them appear quenched nearly $0.7$\,Gyr earlier than their MPB). Controlling for stellar mass, centrals and satellites exhibit nearly identical divergence (Figure~\ref{fig:fig2}a), confirming that cumulative merger assembly ($f_{\mathrm{ex,SFR}}$; Figure~\ref{fig:fig2}c) rather than central/satellite status drives the shift.
+
+\paragraph{Spurious and missed rejuvenation.}
+Across all $12{,}188$ galaxies under our fiducial threshold ($\log\mathrm{sSFR} < -11.0$ for $\ge 0.5$\,Gyr followed by $\ge -10.5$ for $\ge 0.3$\,Gyr), $184$ galaxies experience true MPB rejuvenation ($1.51\%$), whereas only $86$ are flagged from All-Branch SFHs ($0.71\%$). Of those $86$ apparent rejuvenators, $56$ are true positives and $30$ are \emph{spurious false positives} whose MPB never rejuvenated, yielding a false discovery rate $\mathrm{FDR} = 34.9\%$ (95\% CI $[24.4\%, 44.6\%]$). Simultaneously, $128/184$ true MPB rejuvenation events are diluted by the massive ex-situ continuum below threshold ($\mathrm{FNR} = 69.6\%$). Among massive galaxies ($\log M_\star \ge 11.0$, $N=694$), contamination worsens to $\mathrm{FDR} = 46.9\%$ ($15/32$) and $\mathrm{FNR} = 84.3\%$ ($91/108$). Varying thresholds to $-10.5/-10.0$ ($\mathrm{FDR}=24.4\%$, $\mathrm{FNR}=47.1\%$) and $-11.5/-11.0$ ($\mathrm{FDR}=36.0\%$, $\mathrm{FNR}=69.8\%$) confirms that severe rejuvenation distortion is robust to definition choices (Figure~\ref{fig:fig2}d).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_divergence_vs_mass_and_exsitu.pdf}
+  \caption{Systematic SFH branch divergence across the full TNG100-1 population ($N = 12{,}188$). \textbf{(a)} Signed shift $\Delta t_{50}$ (median and 16--84\% band) vs.\ stellar mass for centrals and satellites. \textbf{(b)} Fraction of galaxies exceeding $|\Delta t_{50}| > 0.5$\,Gyr, $> 1.0$\,Gyr, and $|\Delta t_q| > 0.5$\,Gyr, overlaid with TNG300-1 ($N = 996$, black diamonds). \textbf{(c)} Full-curve distance $W_1$ vs.\ $f_{\mathrm{ex,SFR}}$ stratified by major-merger count. \textbf{(d)} Quenching-time shift $\Delta t_q$ across three sSFR thresholds and rejuvenation confusion rates.}
+  \label{fig:fig2}
+\end{figure}
+
+\subsection{Predicting SFH Contamination Risk from Present-Day Observables (L0--L4)}
+\label{sec:q3}
+
+Table~\ref{tab:pred} and Figure~\ref{fig:fig3} summarize predictive performance on the frozen, FoF- and spatial-block-independent TNG100-1 test set ($N = 1{,}760$).
+
+\begin{table}[t]
+  \centering
+  \caption{Frozen test-set performance ($N = 1{,}760$, 2,000 FoF-block bootstrap 95\% CIs) across five nested observable tiers (L0--L4) for binary contamination alerts (AUROC, Brier Skill Score, ECE) and CQR-calibrated $W_1$ quantile regression (median MAE, Pinball Skill, 80\% interval coverage, Spearman $\rho$).}
+  \label{tab:pred}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccccc}
+    \toprule
+    Tier & $|\Delta t_{50}|>0.5$ & $|\Delta t_{50}|>1.0$ & $W_1>0.5$ & $W_1>0.5$ & $|\Delta t_q|>0.5$ & $W_1$ MAE / & $W_1$ Cov80 \\
+         & AUROC [95\% CI] & AUROC [95\% CI] & AUROC [95\% CI] & BSS / ECE & AUROC [95\% CI] & Skill / $\rho$ & [target 80\%] \\
+    \midrule
+    L0: Prior       & 0.500 & 0.500 & 0.500 & 0.000 / 0.002 & 0.500 & 0.190 / 0.000 / 0.000 & 80.5\% \\
+    L1: Basic       & 0.651 [0.617, 0.682] & 0.690 [0.631, 0.745] & 0.693 [0.659, 0.724] & 0.103 / 0.012 & 0.796 [0.741, 0.843] & 0.170 / 0.113 / 0.397 & 82.2\% \\
+    L2: +Pop/Struct & 0.726 [0.696, 0.754] & 0.798 [0.754, 0.838] & 0.763 [0.734, 0.788] & 0.150 / 0.015 & 0.812 [0.761, 0.859] & 0.160 / 0.166 / 0.534 & 81.4\% \\
+    L3: +Env        & 0.731 [0.701, 0.760] & 0.794 [0.749, 0.836] & 0.761 [0.733, 0.785] & 0.149 / 0.018 & 0.811 [0.759, 0.860] & 0.159 / 0.171 / 0.544 & 80.7\% \\
+    \textbf{L4: +Kin/Shape} & \textbf{0.786} [0.758, 0.812] & \textbf{0.829} [0.790, 0.867] & \textbf{0.828} [0.804, 0.850] & \textbf{0.233 / 0.018} & \textbf{0.828} [0.778, 0.873] & \textbf{0.148 / 0.234 / 0.637} & \textbf{81.4\%} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Two sharp physical transitions govern predictability:
+\begin{enumerate}
+  \item \textbf{Structure and optical colors (L1$\to$L2)}: Paired FoF-block bootstrap confirms large, highly significant gains in AUROC across $|\Delta t_{50}| > 0.5$ ($+0.075$ $[+0.051, +0.100]$), $|\Delta t_{50}| > 1.0$ ($+0.108$ $[+0.063, +0.158]$), and $W_1 > 0.5$ ($+0.070$ $[+0.042, +0.097]$). Effective radius $\log R_e$ is the single most informative feature (Figure~\ref{fig:fig3}d), reflecting size growth driven by dry/minor mergers.
+  \item \textbf{Stellar kinematics and 3D shape (L3$\to$L4)}: Adding kinematics produces a second highly significant leap: $+0.055$ $[+0.036, +0.073]$ for $|\Delta t_{50}| > 0.5$, $+0.036$ $[+0.008, +0.063]$ for $|\Delta t_{50}| > 1.0$, and $+0.068$ $[+0.050, +0.086]$ for $W_1 > 0.5$ (Brier gain $+0.0125$ $[+0.0085, +0.0165]$), elevating L4 AUROC to $0.828$--$0.829$ with excellent probability calibration ($\mathrm{ECE} = 0.008$--$0.028$; Figure~\ref{fig:fig3}c). Dispersion-supported bulge fraction (\texttt{circ\_twice\_below0}) ranks third overall in permutation importance, capturing dynamical disk heating by past mergers.
+  \item \textbf{Environment (L2$\to$L3) adds negligible independent gain}: Once stellar mass, size, color, and gas fraction are known, environment shifts AUROC by only $-0.004$ to $+0.005$ (all 95\% CIs straddle zero).
+\end{enumerate}
+
+For continuous uncertainty quantification, CQR maintains well-calibrated 80\% prediction intervals across every tier ($80.5\%$--$82.2\%$), tightening the $W_1$ 80\% interval width by $23\%$ from $0.612$\,Gyr (L0) to $0.473$\,Gyr (L4) with Spearman $\rho = 0.637$ (Figure~\ref{fig:fig3}b).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_observables_risk_prediction.pdf}
+  \caption{SFH contamination prediction on the frozen TNG100-1 test set ($N = 1{,}760$) and TNG300-1 zero-shot transfer ($N = 996$). \textbf{(a)} Alert AUROC across L0--L4 with FoF-block 95\% CIs. \textbf{(b)} CQR Pinball Skill Score and 80\% interval coverage. \textbf{(c)} Reliability diagram for $P(|\Delta t_{50}| > 0.5\,\mathrm{Gyr})$. \textbf{(d)} Top 10 features by validation-set Brier permutation importance in L4.}
+  \label{fig:fig3}
+\end{figure}
+
+\subsection{Observational Noise, 2D Projection, and Fiber Aperture Effects}
+\label{sec:aperture}
+
+\paragraph{Observational noise and 2D projection.}
+To evaluate real-survey performance, we inject DESI/SDSS/MaNGA-like uncertainties ($\sigma_{\log M_\star}=0.10$\,dex, $\sigma_{\log\mathrm{sSFR}}=0.30$\,dex, $\sigma_{\log Z_\star}=0.15$\,dex, $\sigma_{\log R_e}=0.05$\,dex, $\sigma_{\mathrm{color}}=0.03$\,mag, $\sigma_{f_{\mathrm{gas}}}=0.10$, $\sigma_{\mathrm{circ}}=0.08$, $\sigma_{\log j_\star}=0.12$\,dex) and project 3D $c/a$ into random isotropic 2D axis ratios $b/a$ across 20 Monte Carlo realizations of the frozen test set (Figure~\ref{fig:fig4}a). Applying clean-trained models naively degrades $W_1 > 0.5$\,Gyr AUROC from $0.764 \to 0.713$ (L2, ECE $0.044$) and $0.826 \to 0.774$ (L4, ECE $0.027$). However, retraining with forward-injected noise and 2D projection restores both accuracy and calibration: $W_1 > 0.5$\,Gyr recovers to AUROC $= 0.739$ (L2, ECE $= 0.013$) and $0.794$ (L4, ECE $= 0.021$), while $|\Delta t_{50}| > 0.5$\,Gyr reaches $0.709$ (L2, ECE $= 0.011$) and $0.756$ (L4, ECE $= 0.016$). Both the L1$\to$L2 and L3$\to$L4 information jumps survive intact under realistic noise, and CQR preserves $81.2\%$--$82.0\%$ coverage.
+
+\paragraph{Spectroscopic aperture effects ($N=422$ particle cutouts).}
+Because ex-situ stars are deposited preferentially at larger radii \citep{RodriguezGomez2016}, one might expect central single-fiber spectroscopy (e.g., DESI $1.5''$ or SDSS $3''$) to reduce ex-situ contamination and recover a cleaner MPB SFH. Testing 2D projected circular apertures ($0.5\,R_e$, $1.0\,R_e$, $2.0\,R_e$, and All stars; averaged over three orthogonal projections) on the 422 particle galaxies reveals the \emph{opposite} behavior (Figure~\ref{fig:fig4}b): within $0.5\,R_e$ (enclosing $39.9\%$ of stellar mass), median $W_1(\mathrm{Ap}, \mathrm{MPB})$ worsens to $0.571$\,Gyr ($45.5\%$ exceeding $|\Delta t_{50}| > 0.5$\,Gyr), compared to $0.418$\,Gyr ($39.6\%$) for the full galaxy. The reason is an inside-out radial age gradient \citep{IbarraMedel2016}: the inner $0.5\,R_e$ is $+0.176$\,Gyr older than the full galaxy, so excluding outer radii removes young in-situ disk stars faster than it removes outer ex-situ halos. An intermediate IFU-like aperture of $2.0\,R_e$ ($75.2\%$ of mass) achieves the minimum divergence ($W_1 = 0.419$\,Gyr, $|\Delta t_{50}| > 0.5$ reduced to $36.0\%$).
+
+\subsection{Cross-Simulation Universality and Redshift Evolution}
+\label{sec:cross}
+
+\paragraph{Cross-physics comparison and zero-shot transfer.}
+Table~\ref{tab:cross} and Figure~\ref{fig:fig4}(c) compare TNG100-1 against TNG300-1 ($8\times$ coarser), CAMELS-SIMBA (Gizmo MFM + jet AGN), and CAMELS-Astrid (MP-Gadget SPH). All four hydrodynamic suites exhibit positive median $\Delta t_{50}$ ($+0.07$ to $+0.18$\,Gyr) and a monotonic rise in $W_1$ with stellar mass (e.g., $W_1 > 0.5$\,Gyr rises in SIMBA from $21.1\%$ at $\log M_\star \in [9.5, 10.5)$ to $44.9\%$ at $\ge 11.0$, and in TNG300-1 from $4.5\%$ to $63.0\%$, with $73.7\%$ of quiescent TNG300-1 galaxies at $\log M_\star \ge 11.5$ showing $|\Delta t_q| > 0.5$\,Gyr).
+
+Evaluating TNG100-1-trained classifiers without retraining yields remarkably strong zero-shot transfer to TNG300-1 ($N=996$): $W_1 > 0.5$\,Gyr achieves AUROC $= 0.880$ (L1) and $0.893$ (L2, ECE $= 0.046$), $|\Delta t_{50}| > 0.5$\,Gyr achieves $0.736$ (L1) and $0.763$ (L2), and $W_1$ quantile regression reaches Spearman $\rho = 0.765$ with $76.3\%$--$79.3\%$ coverage. Across \emph{distinct feedback codes} (SIMBA and Astrid), however, we uncover a clear domain-shift boundary: L1 ($M_\star, \mathrm{sSFR}$) transfers robustly ($W_1$ AUROC $= 0.629$ in SIMBA, $0.621$ in Astrid; $|\Delta t_{50}|>0.5$ AUROC $= 0.644$ in SIMBA vs.\ $0.647$ in TNG100-1 test), whereas adding raw L2 quantities ($R_e, Z_\star, f_{\mathrm{gas}}$) degrades zero-shot AUROC ($0.594$ in SIMBA, $0.564$ in Astrid) and inflates Brier score due to subgrid-dependent zero-point offsets in the mass--size and mass--metallicity relations.
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-simulation comparison of SFH divergence ($z=0$) and zero-shot AUROC from TNG100-1-trained common-feature models (L1: $M_\star, \mathrm{sSFR}$; L2$_{\mathrm{no\text{-}col}}$: L1 $+ Z_\star, R_e, f_{\mathrm{gas}}$).}
+  \label{tab:cross}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Simulation & $N_{\mathrm{gal}}$ & $W_1$ med. & $W_1$ med. & $W_1>0.5$ & $W_1>0.5$ & L1 Zero-Shot & L2$_{\mathrm{no\text{-}col}}$ Zero-Shot \\
+    (hydro / feedback) & & $[9.5,10.5)$ & $[11.0+)$ & $[9.5,10.5)$ & $[11.0+)$ & $W_1>0.5$ AUROC & $W_1>0.5$ AUROC \\
+    \midrule
+    TNG100-1 (Arepo; test) & 12,178 (1,760) & 0.193 & 0.502 & 15.2\% & 50.0\% & 0.691 & 0.756 \\
+    TNG300-1 (Arepo, $8\times$ coarse) & 996 & 0.106 & 0.612 & 4.5\% & 63.0\% & \textbf{0.885} & \textbf{0.885} \\
+    CAMELS-SIMBA (Gizmo MFM) & 1,550 & 0.304 & 0.442 & 21.1\% & 44.9\% & \textbf{0.629} & 0.594 \\
+    CAMELS-Astrid (MP-Gadget) & 303 & 0.192 & 0.797 & 10.6\% & 100.0\% & \textbf{0.621} & 0.564 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Redshift evolution ($z = 0.0, 0.5, 1.0$).}
+Comparing TNG100-1 at $z=0.0$ ($t_{\mathrm{age}} = 13.80$\,Gyr), $z=0.5$ ($8.59$\,Gyr, $N=400$), and $z=1.0$ ($5.88$\,Gyr, $N=400$) reveals a clean scaling law (Figure~\ref{fig:fig4}d). At fixed mass ($\log M_\star \ge 11.0$), absolute median $W_1$ triples from $0.174$\,Gyr at $z=1.0$ to $0.288$\,Gyr at $z=0.5$ and $0.502$\,Gyr at $z=0.0$ ($|\Delta t_{50}| > 0.5$\,Gyr rises from $8.0\%$ to $26.0\%$ to $40.6\%$). Yet when normalized by cosmic age, the relative divergence $W_1 / t_{\mathrm{age}}(z)$ is remarkably nearly scale-invariant: $1.40$--$1.55\%$ at $\log M_\star \in [9.5, 10.5)$, $1.85$--$1.98\%$ at $[10.5, 11.0)$, and $2.97$--$3.64\%$ at $\ge 11.0$, with the modest late-time uptick at $\ge 11.0$ driven by $z < 1$ dry-merger accretion ($f_{\mathrm{ex,SFR}}$ growing from $0.441$ to $0.565$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_extensions_robustness.pdf}
+  \caption{Robustness and generality tests. \textbf{(a)} $W_1 > 0.5$\,Gyr AUROC under clean 3D truth vs.\ DESI/SDSS/MaNGA observational noise and 2D projection (20 Monte Carlo realizations; naive vs.\ noise-aware retrained). \textbf{(b)} 2D projected circular aperture analysis on 422 particle galaxies ($0.5\,R_e$--All). \textbf{(c)} Median $W_1$ vs.\ mass across four hydrodynamic simulations. \textbf{(d)} Absolute $W_1$ (solid) and age-normalized $W_1 / t_{\mathrm{age}}(z)$ (dashed) across $z = 0.0, 0.5, 1.0$ in TNG100-1.}
+  \label{fig:fig4}
+\end{figure}
+
+\section{Discussion and Conclusions}
+\label{sec:discussion}
+
+Our findings carry four direct practical implications for observational galaxy-evolution studies using non-parametric SED fitting (e.g., DESI PROVABGS, SDSS, MaNGA, and JWST):
+
+\begin{enumerate}
+  \item \textbf{Massive galaxies require explicit archaeological-vs.-MPB distinction.} Above $\log_{10}(M_\star/M_\odot) \approx 11.0$, roughly $40\%$ of galaxies (and $66\%$ above $11.5$) have archaeological $t_{50}$ shifted by $> 0.5$\,Gyr from their MPB, and $34$--$60\%$ of massive quiescent galaxies have quenching times shifted by $> 0.5$\,Gyr. Comparing SED-inferred $t_{50}$ or $t_q$ directly against theoretical MPB quenching tracks without accounting for ex-situ superposition introduces systematic biases up to $\sim 0.7$\,Gyr.
+  \item \textbf{Archaeological rejuvenation catalogs are heavily contaminated.} Over one-third ($\mathrm{FDR} = 34.9\%$; $46.9\%$ at $\log M_\star \ge 11.0$) of apparent rejuvenation events in integrated SFHs are merger-induced artifacts rather than host-galaxy reignition, while $70$--$84\%$ of true host rejuvenation events are obscured by accreted stars. Identifying genuine rejuvenation requires combining integrated SFHs with spatially resolved stellar kinematics or morphology to flag high-ex-situ hosts.
+  \item \textbf{Size and stellar kinematics provide a practical pre-screening filter.} Present-day observables achieve $\mathrm{AUROC} \approx 0.83$ (and $0.79$ under realistic observational noise and 2D projection) in flagging severely contaminated SFHs, driven primarily by inflated effective radius $R_e$, red optical colors, and dispersion-supported kinematics. When transferring warning models across different simulations or to real surveys, basic $(M_\star, \mathrm{sSFR})$ generalizes directly, whereas structural/chemical features ($R_e, Z_\star, f_{\mathrm{gas}}$) should be expressed as residuals relative to each survey's empirical scaling relations to avoid subgrid zero-point shifts.
+  \item \textbf{Small central fibers do not cure ex-situ contamination.} Restricting spectroscopy to $0.5\,R_e$ introduces an inside-out core age bias ($+0.176$\,Gyr) that worsens agreement with the MPB SFH relative to full-galaxy integration; IFU apertures of $\sim 2\,R_e$ minimize the combined aperture and ex-situ error.
+\end{enumerate}
+
+Two caveats merit future work. First, our particle SFHs are mass-weighted rather than luminosity-weighted; forward-modeling full optical spectra with dust attenuation will quantify how light-weighting alters apparent rejuvenation false-discovery rates. Second, extending our noise-aware L2/L4 warning models directly to DESI PROVABGS and MaNGA IFU catalogs will provide per-galaxy SFH contamination probabilities for observational community use.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
