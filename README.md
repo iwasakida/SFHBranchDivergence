@@ -29,6 +29,16 @@ Observational SED fitting measures a galaxy's **archaeological SFH** (the age di
 
 ![Observable prediction and robustness](figures/fig3_observables_risk_prediction.png)
 
+| Tier | Observables | $|\Delta t_{50}|>0.5$ AUROC | $|\Delta t_{50}|>1.0$ AUROC | $W_1>0.5$ AUROC | $W_1>0.5$ ECE | $|\Delta t_q|>0.5$ AUROC | $W_1$ 80% Cov. |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **L0: Prior** | Constant prior | 0.500 | 0.500 | 0.500 | 0.002 | 0.500 | 80.5% |
+| **L1: Basic** | $M_\star, \mathrm{sSFR}$ | 0.651 | 0.690 | 0.693 | 0.012 | 0.796 | 82.2% |
+| **L2: +Pop/Struct** | L1 $+ Z_\star, R_e$, colors, $f_{\mathrm{gas}}$ | 0.726 | 0.798 | 0.763 | 0.015 | 0.812 | 81.4% |
+| **L3: +Env** | L2 $+$ environment | 0.731 | 0.794 | 0.761 | 0.018 | 0.811 | 80.7% |
+| **L4: +Kin/Shape** | L3 $+$ kinematics & 3D shape | **0.786** | **0.829** | **0.828** | **0.018** | **0.828** | **81.4%** |
+
+![Robustness to observational noise, aperture, cross-physics, and redshift](figures/fig4_extensions_robustness.png)
+
 ## Repository Structure & Reproduction
 
 | Path | Description |
@@ -39,17 +49,18 @@ Observational SED fitting measures a galaxy's **archaeological SFH** (the age di
 | [`figures/`](figures/) · [`results/`](results/) | Publication PDF/PNG figures (`fig1`–`fig4`), summary CSV/JSON tables, and `SUMMARY_REPORT.md` |
 
 ```sh
+uv sync --python 3.12
 # Requires TNG_API_KEY from https://www.tng-project.org/
-python scripts/01_validate_particle_vs_tree.py
-python scripts/02a_build_full_tng100_metadata.py
-python scripts/02_fetch_representative_trees.py --full-tng100 --skip-tng300 --workers 12
-python scripts/02b_fetch_expanded_tng300.py --per-bin 200 --workers 12
-python scripts/03_analyze_divergence.py
-python scripts/04_predict_divergence.py
-python scripts/05_eval_tng300.py
-python scripts/07_obs_noise_and_projection.py
-python scripts/08_aperture_effect_particles.py
-python scripts/09_cross_physics_camels.py
-python scripts/10_redshift_dependence_tng100.py --per-bin 100 --workers 12
-python scripts/06_make_figures.py
+uv run python scripts/01_validate_particle_vs_tree.py
+uv run python scripts/02a_build_full_tng100_metadata.py
+uv run python scripts/02_fetch_representative_trees.py --full-tng100 --skip-tng300 --workers 12
+uv run python scripts/02b_fetch_expanded_tng300.py --per-bin 200 --workers 12
+uv run python scripts/03_analyze_divergence.py
+uv run python scripts/04_predict_divergence.py
+uv run python scripts/05_eval_tng300.py
+uv run python scripts/07_obs_noise_and_projection.py
+uv run python scripts/08_aperture_effect_particles.py
+uv run python scripts/09_cross_physics_camels.py
+uv run python scripts/10_redshift_dependence_tng100.py --per-bin 100 --workers 12
+uv run python scripts/06_make_figures.py
 ```
